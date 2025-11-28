@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NextGen Red Command – Partner Console</title>
+<style>
+/* =========================================
+   NEXTGEN RED COMMAND – VISUAL POLISH PACK
+   Premium dark UI for Streamlit
+   ========================================= */
+
+:root {
+  --nextgen-bg: #1C1C1E;
+  --nextgen-bg-elevated: #232325;
+  --nextgen-bg-soft: #2C2C2F;
+  --nextgen-border-subtle: #323236;
+  --nextgen-border-strong: #3A3A3F;
+  --nextgen-red: #FF0000;
+  --nextgen-red-soft: rgba(255, 0, 0, 0.18);
+  --nextgen-red-strong: #FF2A2A;
+  --nextgen-white: #FFFFFF;
+  --nextgen-muted: #9A9AA2;
+  --nextgen-muted-soft: #6E6E75;
+
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.72);
+  --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+
+  --transition-fast: 160ms ease-out;
+  --transition-med: 220ms ease;
+}
+
+/* GLOBAL */
+
+html, body {
+  font-family: "Inter", "Poppins", "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, rgba(255, 0, 0, 0.16), transparent 48%),
+              radial-gradient(circle at bottom right, rgba(255, 0, 0, 0.1), transparent 55%),
+              var(--nextgen-bg);
+  color: var(--nextgen-white);
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  opacity: 0;
+  animation: nextgen-fade-in 420ms ease-out forwards;
+}
+
+/* TYPOGRAFIE */
+
+h1, h2, h3, h4 {
+  font-family: "Inter", "Poppins", "Montserrat", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-rendering: optimizeLegibility;
+}
+
+h1 {
+  font-size: 2.4rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  margin-bottom: 0.65rem;
+  color: var(--nextgen-white);
+}
+
+h1 span,
+.nextgen-accent {
+  color: var(--nextgen-red);
+}
+
+h2 {
+  font-size: 1.45rem;
+  font-weight: 650;
+  margin-top: 1.6rem;
+  margin-bottom: 0.6rem;
+  color: var(--nextgen-white);
+}
+
+h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 1.2rem;
+  margin-bottom: 0.35rem;
+  color: var(--nextgen-white);
+}
+
+h4 {
+  font-size: 0.95rem;
+  font-weight: 550;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--nextgen-muted);
+  margin-bottom: 0.35rem;
+}
+
+p, li, label, span {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #E5E5EA;
+}
+
+.nextgen-muted,
+small {
+  font-size: 0.82rem;
+  color: var(--nextgen-muted);
+}
+
+/* HEADER / CO-BRANDING */
+
+.nextgen-header {
+  border-radius: calc(var(--radius-lg) + 6px);
+  padding: 1rem 1.4rem;
+  margin-bottom: 1.4rem;
+  background: linear-gradient(135deg, rgba(255, 0, 0, 0.26), transparent 60%);
+  border: 1px solid rgba(255, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: var(--shadow-subtle);
+  flex-wrap: wrap;
+}
+
+.nextgen-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nextgen-header-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 30% 20%, #ffffff, #ff0000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.nextgen-header-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.nextgen-header-title .title {
+  font-size: 1.1rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.nextgen-header-title .subtitle {
+  font-size: 0.85rem;
+  color: var(--nextgen-muted);
+}
+
+.nextgen-co-brand-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.78rem;
+  color: var(--nextgen-muted);
+  flex-wrap: wrap;
+}
+
+.nextgen-co-brand-pill {
+  padding: 0.16rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 0, 0, 0.7);
+  color: var(--nextgen-white);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-size: 0.72rem;
+}
+
+/* LAYOUT / SIDEBAR */
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nextgen-sidebar {
+  background: radial-gradient(circle at top, rgba(255, 0, 0, 0.18), transparent 55%),
+              linear-gradient(180deg, #151517, #09090A);
+  border-right: 1px solid #2B2B2F;
+  border-radius: var(--radius-lg);
+  padding: 1.2rem 1rem;
+}
+
+.nextgen-nav-group {
+  margin-top: 1.4rem;
+}
+
+.nextgen-nav-group:first-child {
+  margin-top: 0;
+}
+
+.nextgen-nav-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--nextgen-muted);
+  margin-bottom: 0.35rem;
+}
+
+.nextgen-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  color: #F2F2F7;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--transition-med), border-color var(--transition-med), transform var(--transition-fast), box-shadow var(--transition-med);
+  margin-bottom: 0.3rem;
+}
+
+.nextgen-nav-item span {
+  font-weight: 500;
+}
+
+.nextgen-nav-item-badge {
+  font-size: 0.7rem;
+  padding: 0.16rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 0, 0, 0.55);
+  color: var(--nextgen-red-strong);
+}
+
+.nextgen-nav-item:hover {
+  background: rgba(255, 0, 0, 0.12);
+  border-color: rgba(255, 0, 0, 0.45);
+  transform: translateX(1px);
+  box-shadow: 0 0 0 1px rgba(255, 0, 0, 0.4);
+}
+
+.nextgen-nav-item.active {
+  background: linear-gradient(135deg, var(--nextgen-red), #B00000);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 30px rgba(255, 0, 0, 0.42);
+}
+
+.nextgen-nav-item.active span {
+  font-weight: 600;
+}
+
+/* KAARTEN */
+
+.nextgen-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.72));
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--nextgen-border-subtle);
+  box-shadow: var(--shadow-soft);
+  padding: 1.3rem 1.4rem;
+  backdrop-filter: blur(14px);
+  margin-bottom: 1.1rem;
+}
+
+.nextgen-card-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.3rem;
+}
+
+@media (max-width: 768px) {
+  .nextgen-card-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* INPUTS & FORM */
+
+label {
+  font-size: 0.8rem;
+  font-weight: 550;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nextgen-muted);
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+textarea,
+input[type="text"],
+select {
+  width: 100%;
+  background: radial-gradient(circle at top left, rgba(255, 0, 0, 0.16), transparent 70%),
+              linear-gradient(135deg, #18181A, #101012);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--nextgen-border-strong);
+  color: var(--nextgen-white);
+  font-size: 0.9rem;
+  padding: 0.6rem 0.75rem;
+  box-sizing: border-box;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  transition: border-color var(--transition-med), box-shadow var(--transition-med), background var(--transition-med), transform var(--transition-fast);
+}
+
+textarea {
+  min-height: 160px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+::placeholder {
+  color: var(--nextgen-muted-soft);
+  opacity: 1;
+}
+
+textarea:focus,
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--nextgen-red);
+  box-shadow:
+    0 0 0 1px rgba(255, 0, 0, 0.8),
+    0 0 28px rgba(255, 0, 0, 0.4);
+  background: linear-gradient(135deg, #1F1F23, #141418);
+  transform: translateY(-1px);
+}
+
+/* KNOPPEN */
+
+.nextgen-primary-button {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: radial-gradient(circle at 30% 0%, rgba(255, 255, 255, 0.2), transparent 55%),
+              linear-gradient(135deg, var(--nextgen-red), #B00000);
+  color: var(--nextgen-white);
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  padding: 0.7rem 1rem;
+  text-align: center;
+  box-shadow: 0 16px 30px rgba(255, 0, 0, 0.45);
+  transform: translateY(0);
+  transition:
+    background var(--transition-med),
+    box-shadow var(--transition-med),
+    transform var(--transition-fast),
+    border-color var(--transition-med),
+    filter var(--transition-fast);
+  cursor: pointer;
+}
+
+.nextgen-primary-button:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 20px 40px rgba(255, 0, 0, 0.55);
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.nextgen-primary-button:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.75);
+}
+
+.nextgen-ghost-button {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.9));
+  color: #F6F6F6;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.65rem 1rem;
+  font-weight: 550;
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--transition-med), border-color var(--transition-med), box-shadow var(--transition-med), transform var(--transition-fast), color var(--transition-med);
+}
+
+.nextgen-ghost-button:hover {
+  border-color: rgba(255, 0, 0, 0.65);
+  background: radial-gradient(circle at top left, rgba(255, 0, 0, 0.22), transparent 65%);
+  color: var(--nextgen-white);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.85);
+  transform: translateY(-1px);
+}
+
+.button-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+/* CONSOLE / OUTPUT */
+
+.nextgen-console {
+  background: radial-gradient(circle at top left, rgba(255, 0, 0, 0.18), transparent 55%),
+              linear-gradient(145deg, #111113, #050506);
+  border-radius: var(--radius-lg);
+  border: 1px solid #303035;
+  padding: 1.1rem 1.2rem;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #F2F2F7;
+  box-shadow: var(--shadow-subtle);
+  position: relative;
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+.nextgen-console::before {
+  content: "NEXTGEN OUTPUT";
+  position: absolute;
+  top: 0.35rem;
+  right: 1rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.nextgen-console strong {
+  color: var(--nextgen-red-strong);
+}
+
+/* TABEL */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.86rem;
+}
+
+table thead tr {
+  background: linear-gradient(135deg, #18181B, #101013);
+}
+
+table thead th {
+  padding: 0.55rem 0.6rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--nextgen-muted);
+  border-bottom: 1px solid var(--nextgen-border-strong);
+}
+
+table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+table tbody td {
+  padding: 0.5rem 0.6rem;
+}
+
+/* PARTNER AGENTS GRID */
+
+.nextgen-section-kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nextgen-muted);
+  margin-bottom: 0.3rem;
+}
+
+.nextgen-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.nextgen-section-heading h2 {
+  margin: 0;
+}
+
+.nextgen-pill-switcher {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 0.12rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 0.2rem;
+  flex-wrap: wrap;
+}
+
+.nextgen-pill {
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.26rem 0.7rem;
+  border: 1px solid transparent;
+  color: var(--nextgen-muted);
+  cursor: pointer;
+  transition: background var(--transition-med), border-color var(--transition-med), color var(--transition-med), transform var(--transition-fast), box-shadow var(--transition-med);
+}
+
+.nextgen-pill:hover {
+  color: var(--nextgen-white);
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nextgen-pill.is-active {
+  color: var(--nextgen-white);
+  border-color: rgba(255, 0, 0, 0.7);
+  background: radial-gradient(circle at 20% 0%, rgba(255, 0, 0, 0.4), transparent 55%),
+              linear-gradient(135deg, #26262A, #141416);
+  box-shadow: 0 8px 20px rgba(255, 0, 0, 0.35);
+  transform: translateY(-1px);
+}
+
+.nextgen-agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.nextgen-agent-card {
+  position: relative;
+  padding: 1rem 1rem 0.9rem;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.06), transparent 60%),
+              linear-gradient(145deg, #18181B, #09090B);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-med), border-color var(--transition-med);
+}
+
+.nextgen-agent-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(255, 0, 0, 0.18), transparent 55%);
+  opacity: 0;
+  transition: opacity var(--transition-med);
+}
+
+.nextgen-agent-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.95);
+  border-color: rgba(255, 0, 0, 0.54);
+}
+
+.nextgen-agent-card:hover::before {
+  opacity: 1;
+}
+
+.nextgen-agent-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.nextgen-agent-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 20%, #ffffff, var(--nextgen-red));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #000;
+  box-shadow: 0 0 0 2px #000, 0 0 0 1px rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.nextgen-agent-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.nextgen-agent-name {
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.nextgen-agent-role {
+  font-size: 0.8rem;
+  color: var(--nextgen-muted);
+}
+
+.nextgen-agent-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.26rem;
+  margin: 0.35rem 0 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.nextgen-tag-pill {
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--nextgen-muted);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nextgen-tag-pill--red {
+  border-color: rgba(255, 0, 0, 0.65);
+  color: var(--nextgen-white);
+  background: rgba(255, 0, 0, 0.18);
+}
+
+.nextgen-agent-body {
+  font-size: 0.84rem;
+  color: #EBEBF0;
+  margin-bottom: 0.45rem;
+  position: relative;
+  z-index: 1;
+}
+
+.nextgen-agent-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--nextgen-muted);
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  padding-top: 0.45rem;
+  margin-top: 0.4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.nextgen-agent-footer span strong {
+  color: var(--nextgen-white);
+}
+
+/* TIMELINE */
+
+.nextgen-timeline {
+  margin-top: 1.1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nextgen-timeline-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--nextgen-muted);
+  margin-bottom: 0.3rem;
+}
+
+.nextgen-timeline-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.8rem;
+}
+
+.nextgen-timeline-step {
+  position: relative;
+  padding: 0.65rem 0.65rem 0.6rem;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.8rem;
+}
+
+.nextgen-timeline-step::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 2px solid #000;
+  background: var(--nextgen-red);
+  box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.4);
+}
+
+.nextgen-timeline-step-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.nextgen-timeline-step small {
+  font-size: 0.75rem;
+  color: var(--nextgen-muted);
+}
+
+/* CLIENT INSIGHT REPORT */
+
+.nextgen-report-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.85));
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--nextgen-border-subtle);
+  box-shadow: var(--shadow-soft);
+  padding: 1.4rem 1.5rem 1.3rem;
+  margin-top: 1.3rem;
+  backdrop-filter: blur(16px);
+}
+
+.nextgen-report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.2rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.nextgen-report-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nextgen-report-kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nextgen-muted);
+}
+
+.nextgen-report-title {
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+
+.nextgen-report-title span {
+  color: var(--nextgen-red);
+}
+
+.nextgen-report-subtitle {
+  font-size: 0.86rem;
+  color: var(--nextgen-muted);
+}
+
+.nextgen-report-metas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: flex-end;
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--nextgen-muted);
+}
+
+.nextgen-report-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.nextgen-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--nextgen-muted);
+}
+
+.nextgen-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--nextgen-red);
+  box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.4);
+}
+
+.nextgen-chip--risk-medium {
+  border-color: rgba(255, 159, 10, 0.7);
+  color: #FFD48A;
+  background: rgba(255, 159, 10, 0.18);
+}
+
+/* KPIs */
+
+.nextgen-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.9rem;
+  margin: 0.6rem 0 1.1rem;
+}
+
+.nextgen-kpi-card {
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.8rem;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.nextgen-kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(255, 0, 0, 0.16), transparent 55%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.nextgen-kpi-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nextgen-muted);
+  margin-bottom: 0.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.nextgen-kpi-value {
+  font-size: 1.3rem;
+  font-weight: 650;
+  color: var(--nextgen-white);
+  position: relative;
+  z-index: 1;
+}
+
+.nextgen-kpi-footnote {
+  font-size: 0.78rem;
+  color: var(--nextgen-muted);
+  margin-top: 0.2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Columns: Katharina / Vastgoed / Fiscaal */
+
+.nextgen-report-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+.nextgen-report-column {
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.8rem 0.75rem;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.82rem;
+}
+
+.nextgen-report-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nextgen-muted);
+  margin-bottom: 0.25rem;
+}
+
+.nextgen-report-column h3 {
+  font-size: 0.92rem;
+  margin: 0 0 0.2rem;
+}
+
+.nextgen-report-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0.3rem 0 0;
+}
+
+.nextgen-report-bullets li {
+  position: relative;
+  padding-left: 0.9rem;
+  margin-bottom: 0.28rem;
+  font-size: 0.8rem;
+  color: #EAEAEE;
+}
+
+.nextgen-report-bullets li::before {
+  content: "•";
+  position: absolute;
+  left: 0.25rem;
+  top: 0;
+  color: var(--nextgen-red);
+}
+
+/* Actions / next steps */
+
+.nextgen-report-actions {
+  margin-top: 1.1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .nextgen-report-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nextgen-report-actions h3 {
+  font-size: 0.95rem;
+  margin: 0 0 0.35rem;
+}
+
+.nextgen-bullet {
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+  color: #EAEAEE;
+}
+
+.nextgen-bullet strong {
+  color: var(--nextgen-white);
+}
+
+.nextgen-report-meta-note {
+  font-size: 0.76rem;
+  color: var(--nextgen-muted);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.7rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+/* SCROLLBARS & MISC */
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111115;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E2E33;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3E3E44;
+}
+
+@keyframes nextgen-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="nextgen-header">
+  <div class="nextgen-header-left">
+    <div class="nextgen-header-logo">NG</div>
+    <div class="nextgen-header-title">
+      <div class="title">NextGen AI Technology</div>
+      <div class="subtitle">Red Command · Partner Console</div>
+    </div>
+  </div>
+  <div class="nextgen-co-brand-bar">
+    <span class="nextgen-co-brand-pill">Ziels Tarot</span>
+    <span class="nextgen-co-brand-pill">Samantha · Vastgoed & Fiscaal</span>
+    <span>Co-creatie binnen één AI-ecosysteem</span>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- "Sidebar" -->
+  <aside class="nextgen-sidebar">
+    <div class="nextgen-nav-group">
+      <div class="nextgen-nav-label">Mode</div>
+      <div class="nextgen-nav-item active">
+        <span>Command Center</span>
+        <span class="nextgen-nav-item-badge">LIVE</span>
+      </div>
+      <div class="nextgen-nav-item">
+        <span>Monitoring</span>
+        <span class="nextgen-nav-item-badge">BETA</span>
+      </div>
+      <div class="nextgen-nav-item">
+        <span>Audit & Logs</span>
+      </div>
+    </div>
+
+    <div class="nextgen-nav-group">
+      <div class="nextgen-nav-label">Agents</div>
+      <div class="nextgen-nav-item">
+        <span>Katharina · Ziels Tarot Agent</span>
+      </div>
+      <div class="nextgen-nav-item">
+        <span>Samantha · Vastgoed Agent</span>
+      </div>
+      <div class="nextgen-nav-item">
+        <span>Samantha & Partner · Fiscaal Architect</span>
+      </div>
+      <div class="nextgen-nav-item">
+        <span>CarbonCut AI</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <section>
+    <h1><span>Red</span> Command</h1>
+    <p class="nextgen-muted">
+      Eén console waar intuïtieve zielsinsights, vastgoedstrategieën en fiscale structuren samenkomen 
+      in een coherent advies naar de klant.
+    </p>
+
+    <!-- NIEUWE INSTRUCTIE -->
+    <div class="nextgen-card">
+      <h2>Nieuwe instructie</h2>
+      <p class="nextgen-muted">
+        Definieer een opdracht voor de combinatie Ziels Tarot · Vastgoed · Fiscaal. 
+        Red Command regelt de orkestratie en bundelt alles in één rapport.
+      </p>
+
+      <div class="nextgen-card-row">
+        <div>
+          <label for="task">Command</label>
+          <textarea id="task" placeholder="Beschrijf de opdracht, bv. 'Breng de zielsbehoeften van de klant in kaart, zoek passende vastgoedscenario's en simuleer de fiscale impact.'"></textarea>
+
+          <div class="button-row">
+            <button class="nextgen-primary-button">Execute Command</button>
+            <button class="nextgen-ghost-button">Dry Run</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="agent">Agent orchestration</label>
+          <select id="agent">
+            <option>Auto – Ziels Tarot + Vastgoed + Fiscaal</option>
+            <option>Enkel Katharina – Ziels Tarot</option>
+            <option>Enkel Samantha – Vastgoed</option>
+            <option>Enkel Fiscaal Agent</option>
+          </select>
+
+          <label for="priority" style="margin-top: 0.9rem;">Prioriteit</label>
+          <select id="priority">
+            <option>Normaal</option>
+            <option>Kritiek</option>
+            <option>Laag</option>
+          </select>
+
+          <label for="tag" style="margin-top: 0.9rem;">Tag / Traject ID</label>
+          <input id="tag" type="text" placeholder="#DE_SMET_ZIELS_VASTGOED_Q1" />
+        </div>
+      </div>
+
+      <div class="nextgen-console">
+        <p><strong>[OK]</strong> Command validated · mode=<strong>MULTI_AGENT</strong> · scope=<strong>INTAKE → VASTGOED → FISCAAL</strong></p>
+        <p><strong>[ROUTER]</strong> Flow: Katharina (start) → Samantha (scenario's) → Fiscaal Agent (structuur & optimalisatie)</p>
+        <p><strong>[ESTIMATE]</strong> Totaal ≈ 04m 02s · Rapport gegenereerd als "Client Insight Report · Familie De Smet".</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Agent</th>
+              <th>Rol</th>
+              <th>Status</th>
+              <th>Last run</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Katharina · Ziels Tarot</td>
+              <td>Intentie & zielsprofiel</td>
+              <td>Standby</td>
+              <td>5 min geleden</td>
+            </tr>
+            <tr>
+              <td>Samantha · Vastgoed</td>
+              <td>Objecten & traject</td>
+              <td>Idle</td>
+              <td>18 min geleden</td>
+            </tr>
+            <tr>
+              <td>Fiscale Partner</td>
+              <td>Structuren & scenario's</td>
+              <td>Busy</td>
+              <td>43 s geleden</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PARTNER AGENTS GRID -->
+    <div class="nextgen-card">
+      <div class="nextgen-section-kicker">Co-creatie agents</div>
+      <div class="nextgen-section-heading">
+        <h2>Partner Agents</h2>
+        <div class="nextgen-pill-switcher">
+          <div class="nextgen-pill is-active">Tarot & Zielsinzichten</div>
+          <div class="nextgen-pill">Vastgoed & Fiscaal</div>
+          <div class="nextgen-pill">Gecombineerd traject</div>
+        </div>
+      </div>
+      <p class="nextgen-muted">
+        Elk van jullie krijgt een eigen "intelligence node" in het systeem. 
+        NextGen zorgt ervoor dat jullie expertise niet verdwijnt in notities, 
+        maar als een blijvende AI-laag in elk klanttraject beschikbaar blijft.
+      </p>
+
+      <div class="nextgen-agent-grid">
+        <!-- Katharina -->
+        <div class="nextgen-agent-card">
+          <div class="nextgen-agent-header">
+            <div class="nextgen-agent-avatar">K</div>
+            <div class="nextgen-agent-meta">
+              <div class="nextgen-agent-name">Katharina · Ziels Tarot Agent</div>
+              <div class="nextgen-agent-role">Zielsprofielen & energetische duiding</div>
+            </div>
+          </div>
+
+          <div class="nextgen-agent-tags">
+            <span class="nextgen-tag-pill nextgen-tag-pill--red">Zielsprofiel</span>
+            <span class="nextgen-tag-pill">Patroon-detectie</span>
+            <span class="nextgen-tag-pill">Sessies → AI</span>
+          </div>
+
+          <div class="nextgen-agent-body">
+            Tarot- en zielsessies worden live omgezet in gestructureerde data: 
+            thema's, blokkades, verlangens.  
+            De AI vertaalt dit naar concrete richting: welke keuzes voelen "juist" voor dit gezin.
+          </div>
+
+          <div class="nextgen-agent-footer">
+            <span>Focus: <strong>persoonlijke trajecten</strong></span>
+            <span>Mode: <strong>Co-pilot</strong></span>
+          </div>
+        </div>
+
+        <!-- Samantha vastgoed -->
+        <div class="nextgen-agent-card">
+          <div class="nextgen-agent-header">
+            <div class="nextgen-agent-avatar">S</div>
+            <div class="nextgen-agent-meta">
+              <div class="nextgen-agent-name">Samantha · Vastgoed Agent</div>
+              <div class="nextgen-agent-role">Dealflow, dossiers & panden</div>
+            </div>
+          </div>
+
+          <div class="nextgen-agent-tags">
+            <span class="nextgen-tag-pill nextgen-tag-pill--red">Lead → Dossier</span>
+            <span class="nextgen-tag-pill">Objectanalyse</span>
+            <span class="nextgen-tag-pill">Risico & kansen</span>
+          </div>
+
+          <div class="nextgen-agent-body">
+            Van eerste mail tot compromis: elke stap in het vastgoedtraject wordt gevolgd. 
+            AI bundelt documenten, mails en notities per klant en per pand.
+          </div>
+
+          <div class="nextgen-agent-footer">
+            <span>Focus: <strong>vastgoed trajecten</strong></span>
+            <span>Mode: <strong>Autopilot</strong></span>
+          </div>
+        </div>
+
+        <!-- Fiscaal / partner -->
+        <div class="nextgen-agent-card">
+          <div class="nextgen-agent-header">
+            <div class="nextgen-agent-avatar">F</div>
+            <div class="nextgen-agent-meta">
+              <div class="nextgen-agent-name">Samantha & Partner · Fiscaal Agent</div>
+              <div class="nextgen-agent-role">Structuren, optimalisatie & scenario's</div>
+            </div>
+          </div>
+
+          <div class="nextgen-agent-tags">
+            <span class="nextgen-tag-pill nextgen-tag-pill--red">Simulaties</span>
+            <span class="nextgen-tag-pill">Scenario-vergelijking</span>
+            <span class="nextgen-tag-pill">Compliance guardrails</span>
+          </div>
+
+          <div class="nextgen-agent-body">
+            Combineert vastgoedkeuzes, inkomsten en doelen in duidelijke fiscale scenario's, 
+            inclusief waarschuwingen voor risico's en opportuniteiten per traject.
+          </div>
+
+          <div class="nextgen-agent-footer">
+            <span>Focus: <strong>structuur & planning</strong></span>
+            <span>Mode: <strong>Advisor</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario timeline -->
+      <div class="nextgen-timeline">
+        <div class="nextgen-timeline-label">Voorbeeldflow · Eén cliënt, drie agents</div>
+        <div class="nextgen-timeline-steps">
+          <div class="nextgen-timeline-step">
+            <div class="nextgen-timeline-step-title">1 · Intake & Zielsscan</div>
+            <small>Katharina brengt waarden, angsten en verlangens van de cliënt in kaart.</small>
+          </div>
+          <div class="nextgen-timeline-step">
+            <div class="nextgen-timeline-step-title">2 · Vastgoedscenario's</div>
+            <small>Samantha vertaalt dit naar concrete vastgoedopties en trajecten.</small>
+          </div>
+          <div class="nextgen-timeline-step">
+            <div class="nextgen-timeline-step-title">3 · Fiscaal scenario</div>
+            <small>Fiscaal Agent simuleert belastingimpact, cashflow en risico.</small>
+          </div>
+          <div class="nextgen-timeline-step">
+            <div class="nextgen-timeline-step-title">4 · Eén rapport voor de cliënt</div>
+            <small>NextGen bundelt alle lagen in een visueel Client Insight Report.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLIENT INSIGHT REPORT -->
+    <div class="nextgen-report-card">
+      <div class="nextgen-report-header">
+        <div class="nextgen-report-title-block">
+          <div class="nextgen-report-kicker">Samengevoegd klantadvies</div>
+          <div class="nextgen-report-title">
+            Client Insight Report · <span>Familie De Smet</span>
+          </div>
+          <div class="nextgen-report-subtitle">
+            Eén rapport dat de taal van Katharina, Samantha & haar fiscale partner samenbrengt 
+            in een helder verhaal voor de cliënt.
+          </div>
+        </div>
+
+        <div class="nextgen-report-metas">
+          <div>Datum: <strong>27.11.2025</strong></div>
+          <div>Horizon: <strong>3–5 jaar</strong></div>
+          <div class="nextgen-report-chip-row">
+            <div class="nextgen-chip nextgen-chip--risk-medium">
+              <span class="nextgen-chip-dot"></span>
+              <span>Risicoprofiel · Gemiddeld</span>
+            </div>
+            <div class="nextgen-chip">
+              <span>Scope · Ziels · Vastgoed · Fiscaal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="nextgen-kpi-grid">
+        <div class="nextgen-kpi-card">
+          <div class="nextgen-kpi-label">Alignment ziel & keuzes</div>
+          <div class="nextgen-kpi-value">87%</div>
+          <div class="nextgen-kpi-footnote">
+            Katharina + AI: huidige plannen passen sterk bij onderliggende waarden.
+          </div>
+        </div>
+
+        <div class="nextgen-kpi-card">
+          <div class="nextgen-kpi-label">Vastgoedpotentieel</div>
+          <div class="nextgen-kpi-value">€ 420k</div>
+          <div class="nextgen-kpi-footnote">
+            Verwachte waarde-opbouw over 5 jaar in het "gebalanceerde" scenario.
+          </div>
+        </div>
+
+        <div class="nextgen-kpi-card">
+          <div class="nextgen-kpi-label">Fiscale optimalisatie</div>
+          <div class="nextgen-kpi-value">-€ 18,7k</div>
+          <div class="nextgen-kpi-footnote">
+            Potentiële besparing t.o.v. huidige aanpak, bij correcte implementatie.
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 kolommen: elke expert zijn laag -->
+      <div class="nextgen-report-columns">
+        <!-- Katharina -->
+        <div class="nextgen-report-column">
+          <div class="nextgen-report-label">Ziels- & intentielaag</div>
+          <h3>Katharina · Ziels Tarot Agent</h3>
+          <ul class="nextgen-report-bullets">
+            <li>Hoofdthema: <strong>veiligheid & vrijheid</strong> – stabiliteit mét speelsheid.</li>
+            <li>Waarschuwing: geen extra projecten "uit angst om te missen".</li>
+            <li>Advies: één grote strategische stap, niet drie middelmatige tegelijk.</li>
+          </ul>
+        </div>
+
+        <!-- Vastgoed -->
+        <div class="nextgen-report-column">
+          <div class="nextgen-report-label">Vastgoedlaag</div>
+          <h3>Samantha · Vastgoed Agent</h3>
+          <ul class="nextgen-report-bullets">
+            <li>Advies: focus op <strong>1 gezinswoning + 1 investeringspand</strong> binnen 5 jaar.</li>
+            <li>Regio's gefilterd op match met levensstijl (scholen, natuur, bereikbaarheid).</li>
+            <li>2 pand-typen die matchen met budget én gewenste vrijheid worden uitgelicht.</li>
+          </ul>
+        </div>
+
+        <!-- Fiscaal -->
+        <div class="nextgen-report-column">
+          <div class="nextgen-report-label">Fiscale laag</div>
+          <h3>Samantha & Partner · Fiscaal Agent</h3>
+          <ul class="nextgen-report-bullets">
+            <li>Vergelijking 3 structuren: privé, eenmanszaak, vennootschap met vastgoed.</li>
+            <li>Scenario "vennootschap + privé gebruik" biedt beste balans tussen risico en belasting.</li>
+            <li>2 aandachtspunten gemarkeerd voor internationale inkomsten & compliance.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Acties / next steps -->
+      <div class="nextgen-report-actions">
+        <div>
+          <h3>Concrete next steps (voor cliënt)</h3>
+          <p class="nextgen-bullet">
+            1. <strong>Verdiepingssessie met Katharina</strong> rond levensritme en timing, zodat investeringen kloppen met hun pad.
+          </p>
+          <p class="nextgen-bullet">
+            2. <strong>Vastgoed deep-dive met Samantha</strong>: shortlist van 3 pand-types + maandelijkse cashflow-simulatie.
+          </p>
+          <p class="nextgen-bullet">
+            3. <strong>Fiscale strategiecall</strong> met de partner: definitieve keuze van structuur + concreet stappenplan.
+          </p>
+        </div>
+
+        <div class="nextgen-report-meta-note">
+          Dit rapport is gegenereerd in de <strong>NextGen Red Command Console</strong> op basis van 
+          zielsinsights, vastgoeddata en fiscale simulaties.  
+          De stijl blijft 100% menselijk (jullie stem), de structuur en analyses worden bewaakt door AI.
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+</div>
+</body>
+</html>
